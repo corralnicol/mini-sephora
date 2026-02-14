@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Sephora</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+    body {
+        font-family: 'Montserrat', sans-serif;
+        background: #fff;
+        color: #000;
+    }
+
+    /* Header Styles */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        background: #fff;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .logo {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        background: linear-gradient(135deg, #000 0%, #333 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .cart-container {
+        position: relative;
+        cursor: pointer;
+        transition: transform 0.3s ease;
+    }
+
+    .cart-container:hover {
+        transform: scale(1.1);
+    }
+
+    .cart-icon {
+        font-size: 24px;
+        color: #000;
+    }
+
+    .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #000;
+        color: #fff;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        opacity: 0;
+        transform: scale(0);
+        transition: all 0.3s ease;
+    }
+
+    .cart-count.active {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    /* Hero Section */
+    .hero {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100vh - 80px);
+        padding: 60px 50px;
+        background: linear-gradient(135deg, #f8f8f8 0%, #fff 100%);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(255,182,193,0.2) 0%, transparent 70%);
+        border-radius: 50%;
+    }
+
+    .hero-content {
+        display: flex;
+        align-items: center;
+        max-width: 1200px;
+        width: 100%;
+        gap: 80px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-text {
+        flex: 1;
+    }
+
+    .hero-text h1 {
+        font-size: 56px;
+        font-weight: 700;
+        margin-bottom: 20px;
+        line-height: 1.2;
+        color: #000;
+    }
+
+    .hero-text .product-name {
+        color: #ff69b4;
+        display: block;
+        margin-top: 10px;
+    }
+
+    .hero-text p {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 15px;
+        font-weight: 400;
+    }
+
+    .price {
+        font-size: 32px;
+        font-weight: 700;
+        color: #000;
+        margin: 20px 0;
+    }
+
+    .cta-button {
+        background: #000;
+        color: #fff;
+        border: none;
+        padding: 18px 50px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .cta-button:hover {
+        background: #ff69b4;
+        transform: translateY(-2px);
+        box-shadow: 0 15px 40px rgba(255,105,180,0.4);
+    }
+
+    .cta-button:active {
+        transform: translateY(0);
+    }
+
+    .hero-image {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .product-image {
+        max-width: 450px;
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 20px 40px rgba(0,0,0,0.15));
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0px);
+        }
+        50% {
+            transform: translateY(-20px);
+        }
+    }
+
+    .features {
+        display: flex;
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .feature {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #666;
+        font-size: 14px;
+    }
+
+    .feature i {
+        color: #ff69b4;
+        font-size: 18px;
+    }
+
+    /* Added to cart notification */
+    .notification {
+        position: fixed;
+        top: 100px;
+        right: 50px;
+        background: #000;
+        color: #fff;
+        padding: 20px 30px;
+        border-radius: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        transform: translateX(400px);
+        transition: transform 0.3s ease;
+        z-index: 1000;
+    }
+
+    .notification.show {
+        transform: translateX(0);
+    }
+
+    .notification i {
+        color: #4CAF50;
+        margin-right: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 968px) {
+        .hero-content {
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .hero-text h1 {
+            font-size: 42px;
+            text-align: center;
+        }
+
+        .hero-text p {
+            text-align: center;
+        }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            padding: 20px 30px;
+        }
+
+        .hero {
+            padding: 40px 30px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .hero-text h1 {
+            font-size: 32px;
+        }
+
+        .product-image {
+            max-width: 300px;
+        }
+
+        .notification {
+            right: 20px;
+            left: 20px;
+        }
+    }
+</style>
+
+</head>
+<body>
+    <header>
+        <div class="logo">SEPHORA</div>
+        <div class="cart-container" onclick="showCart()">
+            <i class="fas fa-shopping-bag cart-icon"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+    </header>
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>
+                Luxury Meets Beauty
+                <span class="product-name">Velvet Gloss Luxe</span>
+            </h1>
+            <p>Experience the ultimate shine with our long-lasting, hydrating formula</p>
+            <div class="price">$24.00</div>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-star"></i>
+                    <span>4.8 Rating</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-leaf"></i>
+                    <span>Vegan</span>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-heart"></i>
+                    <span>Cruelty Free</span>
+                </div>
+            </div>
+            <button class="cta-button" onclick="addToCart()">Buy Now!</button>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1631214524020-7e18db9a8f92?w=800&q=80" alt="Luxury Lip Gloss" class="product-image">
+        </div>
+    </div>
+</section>
+
+<div class="notification" id="notification">
+    <i class="fas fa-check-circle"></i>
+    <span>Added to cart!</span>
+</div>
+
+<script>
+    let cartCount = 0;
+
+    function addToCart() {
+        cartCount++;
+        updateCartDisplay();
+        showNotification();
+        animateButton();
+    }
+
+    function updateCartDisplay() {
+        const cartCountElement = document.getElementById('cartCount');
+        cartCountElement.textContent = cartCount;
+        cartCountElement.classList.add('active');
+    }
+
+    function showNotification() {
+        const notification = document.getElementById('notification');
+        notification.classList.add('show');
+        
+        setTimeout(() => {
+            notification.classList.remove('show');
+        }, 2000);
+    }
+
+    function animateButton() {
+        const button = document.querySelector('.cta-button');
+        button.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+            button.style.transform = 'scale(1)';
+        }, 100);
+    }
+
+    function showCart() {
+        if (cartCount > 0) {
+            alert(`You have ${cartCount} item${cartCount > 1 ? 's' : ''} in your cart!`);
+        } else {
+            alert('Your cart is empty!');
+        }
+    }
+</script>
+
+</body>
+</html>
